@@ -1,4 +1,4 @@
-Markdown
+
 # 🏦 Banking Backend API
 
 A secure, transactional banking backend built with **Spring Boot 3** and **Spring Security 6**. This application handles atomic fund transfers, user management, and idempotent financial tracking using a robust REST API architecture.
@@ -41,94 +41,102 @@ graph TD;
 ```
 
 🛠️ Tech Stack
+--------------
 
-Java 17 (LTS)
+*   **Java 17** (LTS)
+    
+*   **Spring Boot 3.x**
+    
+*   **Spring Security 6** (JWT Implementation)
+    
+*   **PostgreSQL**
+    
 
-Spring Boot 3.x
-
-Spring Security 6 (JWT Implementation)
-
-PostgreSQL
-
-Spring Data JPA (Hibernate)
-
-Maven
+*   **Maven**
+    
 
 ⚙️ Getting Started
+------------------
 
-Prerequisites
+### Prerequisites
 
-Java 17 or higher
+*   Java 17 or higher
+    
+*   PostgreSQL installed locally
+    
+*   Maven
+    
 
-PostgreSQL installed locally
+### 1\. Database Setup
 
-Maven
-
-1. Database Setup
-
-Create a local PostgreSQL database named banking_db:
+Create a local PostgreSQL database named banking\_db:
 
 SQL
-CREATE DATABASE banking_db;
-2. Configuration
 
-Update src/main/resources/application.properties with your credentials:
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   CREATE DATABASE banking_db;   `
+
+### 2\. Configuration
+
+Update src/main/resources/application.properties with your credentials:
 
 Properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/banking_db
-spring.datasource.username=postgres
-spring.datasource.password=YOUR_PASSWORD
-3. Run the Application
+
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   spring.datasource.url=jdbc:postgresql://localhost:5432/banking_db  spring.datasource.username=postgres  spring.datasource.password=YOUR_PASSWORD   `
+
+### 3\. Run the Application
 
 Bash
-mvn spring-boot:run
+
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   mvn spring-boot:run   `
+
 📡 API Documentation
+--------------------
 
-1. User Registration (Public)
+### 1\. User Registration (Public)
 
-POST /api/auth/register
-
-JSON
-{
-  "email": "user@example.com",
-  "password": "password123",
-  "fullName": "John Doe",
-  "role": "USER"
-}
-2. Login (Public)
-
-POST /api/auth/login
-
-Response: Returns a JWT Token.
+**POST** /api/auth/register
 
 JSON
-{
-  "token": "eyJhbGciOiJIUzI1NiJ9..."
-}
-3. Transfer Funds (Protected)
 
-POST /api/banking/transfer
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   {    "email": "user@example.com",    "password": "password123",    "fullName": "John Doe",    "role": "USER"  }   `
 
-Header: Authorization: Bearer <YOUR_TOKEN>
+### 2\. Login (Public)
+
+**POST** /api/auth/login
+
+*   **Response:** Returns a JWT Token.
+    
 
 JSON
-{
-  "sourceAccountNumber": "1111",
-  "targetAccountNumber": "2222",
-  "amount": 100.00
-}
+
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   {    "token": "eyJhbGciOiJIUzI1NiJ9..."  }   `
+
+### 3\. Transfer Funds (Protected)
+
+**POST** /api/banking/transfer
+
+*   **Header:** Authorization: Bearer
+    
+
+JSON
+
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   {    "sourceAccountNumber": "1111",    "targetAccountNumber": "2222",    "amount": 100.00  }   `
+
 🧪 Database Seeding (For Testing)
+---------------------------------
+
 After registering your first user (ID 1), you can seed accounts directly via SQL to test transfers:
 
 SQL
-INSERT INTO accounts (account_number, current_balance, currency, user_id) 
-VALUES ('1111', 500.00, 'USD', 1);
 
-INSERT INTO accounts (account_number, current_balance, currency, user_id) 
-VALUES ('2222', 0.00, 'USD', 1);
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   INSERT INTO accounts (account_number, current_balance, currency, user_id)   VALUES ('1111', 500.00, 'USD', 1);  INSERT INTO accounts (account_number, current_balance, currency, user_id)   VALUES ('2222', 0.00, 'USD', 1);   `
+
 🔮 Future Improvements
-[ ] Dockerize the application for easy deployment.
+----------------------
 
-[ ] Add Unit Tests with JUnit 5 and Mockito.
+*   \[ \] Dockerize the application for easy deployment.
+    
+*   \[ \] Add Unit Tests with JUnit 5 and Mockito.
+    
+*   \[ \] Implement Swagger/OpenAPI documentation.
 
-[ ] Implement Swagger/OpenAPI documentation
