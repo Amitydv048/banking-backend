@@ -12,6 +12,30 @@ Clean Architecture: Strict separation of concerns (Controllers → Services → 
 
 Secure Password Storage: Uses BCrypt hashing for all user credentials.
 
+## 🏗️ System Architecture
+
+```mermaid
+graph TD;
+    Client([User / Client]) -->|HTTP Request + JWT| Security[Security Filter Chain];
+    
+    subgraph "Application Layer (Spring Boot)"
+        Security -->|Authenticated| Controllers[REST Controllers];
+        Controllers -->|DTOs| Service[Service Layer];
+        
+        subgraph "Business Logic"
+            Service -->|@Transactional| Logic[Atomic Transfer Logic];
+        end
+        
+        Logic -->|Entities| Repository[JPA Repositories];
+    end
+    
+    Repository -->|SQL| Database[(PostgreSQL Database)];
+
+    classDef secure fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef db fill:#ff9,stroke:#333,stroke-width:2px;
+    class Security secure;
+    class Database db;
+
 🛠️ Tech Stack
 Java 17 (LTS)
 
