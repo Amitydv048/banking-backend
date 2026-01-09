@@ -1,130 +1,146 @@
-🏦 Banking Backend API
-A secure, transactional banking backend built with Spring Boot 3 and Spring Security 6. This application handles atomic fund transfers, user management, and idempotent financial tracking using a robust REST API architecture.
+# 🏦 Banking Backend API
 
-🚀 Key Features
-Atomic Transactions: Uses @Transactional to ensure money never "disappears" during transfers, even if the system crashes.
+A **secure, transactional banking backend system** built with **Spring Boot 3** and **Spring Security 6**.  
+This project demonstrates how to design **financially safe, atomic, and secure REST APIs** following real-world backend engineering practices.
 
-State-of-the-Art Security: Implements Stateless JWT Authentication with the latest Spring Security 6 Lambda DSL.
+The system supports user authentication, account management, and **guaranteed-consistent fund transfers**, ensuring that money is never lost or duplicated — even under failure conditions.
 
-Database Integrity: Relational schema designed in PostgreSQL with foreign keys and strict constraints.
+---
 
-Clean Architecture: Strict separation of concerns (Controllers → Services → Repositories → Entities).
+## 🎯 Project Goals
 
-Secure Password Storage: Uses BCrypt hashing for all user credentials.
+This backend is designed to:
+
+* Guarantee **atomic financial transactions**
+* Enforce **strong authentication and authorization**
+* Maintain **data integrity at the database level**
+* Follow **clean, layered backend architecture**
+* Reflect **real banking backend design principles**
+
+---
+
+## 🚀 Key Features
+
+* **Atomic Fund Transfers**  
+  All balance updates are executed inside a single database transaction using `@Transactional`, ensuring **ACID compliance**.
+
+* **Stateless JWT Authentication**  
+  Uses **Spring Security 6 Lambda DSL** with JWT-based authentication — no server-side sessions.
+
+* **Strict Database Integrity**  
+  PostgreSQL schema with foreign keys, constraints, and precise numeric handling for financial data.
+
+* **Clean Layered Architecture**  
+  Clear separation between:
+
+
+
+* **Secure Password Handling**  
+User passwords are hashed using **BCrypt** and never stored in plain text.
+
+---
 
 ## 🏗️ System Architecture
 
 ```mermaid
 graph TD;
-    Client([User / Client]) -->|HTTP Request + JWT| Security[Security Filter Chain];
-    
-    subgraph "Application Layer (Spring Boot)"
-        Security -->|Authenticated| Controllers[REST Controllers];
-        Controllers -->|DTOs| Service[Service Layer];
-        
-        subgraph "Business Logic"
-            Service -->|"@Transactional"| Logic[Atomic Transfer Logic];
-        end
-        
-        Logic -->|Entities| Repository[JPA Repositories];
-    end
-    
-    Repository -->|SQL| Database[(PostgreSQL Database)];
+  Client([Client / User]) -->|HTTP + JWT| Security[Spring Security Filter Chain];
 
-    classDef secure fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef db fill:#ff9,stroke:#333,stroke-width:2px;
-    class Security secure;
-    class Database db;
+  subgraph "Spring Boot Application"
+      Security -->|Authenticated| Controller[REST Controllers];
+      Controller -->|DTOs| Service[Service Layer];
+
+      subgraph "Transactional Business Logic"
+          Service -->|"@Transactional"| Transfer[Fund Transfer Logic];
+      end
+
+      Transfer -->|Entities| Repository[JPA Repositories];
+  end
+
+  Repository -->|SQL| Database[(PostgreSQL)];
+
+  classDef secure fill:#f9f,stroke:#333,stroke-width:2px;
+  classDef db fill:#ff9,stroke:#333,stroke-width:2px;
+
+  class Security secure;
+  class Database db;
 ```
 
 
 🛠️ Tech Stack
-Java 17 (LTS)
-
-Spring Boot 3.x
-
-Spring Security 6 (JWT Implementation)
-
-PostgreSQL
-
-Spring Data JPA (Hibernate)
-
-Maven
+Category	Technology
+Language	Java 17 (LTS)
+Framework	Spring Boot 3.x
+Security	Spring Security 6 + JWT
+Database	PostgreSQL
+ORM	Spring Data JPA (Hibernate)
+Build Tool	Maven
 
 ⚙️ Getting Started
 Prerequisites
-
-Java 17 or higher
-
-PostgreSQL installed locally
-
+Java 17+
+PostgreSQL
 Maven
-
-1. Database Setup
-
-Create a local PostgreSQL database named banking_db:
-
-SQL
+1️⃣ Database Setup
+Create a PostgreSQL database:
 CREATE DATABASE banking_db;
-2. Configuration
-
-Update src/main/resources/application.properties with your credentials:
-
-Properties
+2️⃣ Application Configuration
+Update src/main/resources/application.properties:
 spring.datasource.url=jdbc:postgresql://localhost:5432/banking_db
 spring.datasource.username=postgres
 spring.datasource.password=YOUR_PASSWORD
-3. Run the Application
 
-Bash
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+3️⃣ Run the Application
 mvn spring-boot:run
-📡 API Documentation
-1. User Registration (Public)
-
+The API will start on:
+http://localhost:8080
+📡 API Overview
+🔓 Authentication
+Register User (Public)
 POST /api/auth/register
-
-JSON
 {
   "email": "user@example.com",
   "password": "password123",
   "fullName": "John Doe",
   "role": "USER"
 }
-2. Login (Public)
-
+Login (Public)
 POST /api/auth/login
-
-Response: Returns a JWT Token.
-
-JSON
+Response
 {
   "token": "eyJhbGciOiJIUzI1NiJ9..."
 }
-3. Transfer Funds (Protected)
-
+🔒 Banking Operations
+Transfer Funds (Protected)
 POST /api/banking/transfer
-
-Header: Authorization: Bearer <YOUR_TOKEN>
-
-JSON
+Header
+Authorization: Bearer <JWT_TOKEN>
+Request Body
 {
   "sourceAccountNumber": "1111",
   "targetAccountNumber": "2222",
   "amount": 100.00
 }
-
-🧪 Database Seeding (For Testing)
-After registering your first user (ID 1), you can seed accounts directly via SQL to test transfers:
-
-SQL
-INSERT INTO accounts (account_number, current_balance, currency, user_id) 
+✅ Executed atomically
+✅ Balance consistency guaranteed
+✅ Rolled back automatically on failure
+🧪 Database Seeding (Testing Only)
+After registering a user (ID = 1), you may create test accounts:
+INSERT INTO accounts (account_number, current_balance, currency, user_id)
 VALUES ('1111', 500.00, 'USD', 1);
 
-INSERT INTO accounts (account_number, current_balance, currency, user_id) 
+INSERT INTO accounts (account_number, current_balance, currency, user_id)
 VALUES ('2222', 0.00, 'USD', 1);
-🔮 Future Improvements
-[ ] Dockerize the application for easy deployment.
-
-[ ] Add Unit Tests with JUnit 5 and Mockito.
-
-[ ] Implement Swagger/OpenAPI documentation.
+🔐 Security Notes
+All protected endpoints require a valid JWT
+Authentication is stateless
+Passwords are hashed and salted
+Unauthorized access is rejected at the filter level
+🔮 Future Enhancements
+ Dockerize the application
+ Add unit and integration tests (JUnit 5, Mockito)
+ Implement Swagger / OpenAPI documentation
+ Add optimistic locking for high-concurrency transfers
+ Introduce audit logs for financial operations
