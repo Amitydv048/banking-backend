@@ -23,7 +23,7 @@ graph TD;
         Controllers -->|DTOs| Service[Service Layer];
         
         subgraph "Business Logic"
-            Service -->|@Transactional| Logic[Atomic Transfer Logic];
+            Service -->|"@Transactional"| Logic[Atomic Transfer Logic];
         end
         
         Logic -->|Entities| Repository[JPA Repositories];
