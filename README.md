@@ -35,7 +35,7 @@ graph TD;
     classDef db fill:#ff9,stroke:#333,stroke-width:2px;
     class Security secure;
     class Database db;
-
+```
 
 
 🛠️ Tech Stack
