@@ -36,6 +36,8 @@ graph TD;
     class Security secure;
     class Database db;
 
+
+
 🛠️ Tech Stack
 Java 17 (LTS)
 
