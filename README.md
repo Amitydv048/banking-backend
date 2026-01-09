@@ -1,4 +1,3 @@
-
 # 🏦 Banking Backend API
 
 A secure, transactional banking backend built with **Spring Boot 3** and **Spring Security 6**. This application handles atomic fund transfers, user management, and idempotent financial tracking using a robust REST API architecture.
@@ -20,18 +19,18 @@ A secure, transactional banking backend built with **Spring Boot 3** and **Sprin
 ```mermaid
 graph TD;
     Client([User / Client]) -->|HTTP Request + JWT| Security[Security Filter Chain];
-    
+     
     subgraph "Application Layer (Spring Boot)"
         Security -->|Authenticated| Controllers[REST Controllers];
         Controllers -->|DTOs| Service[Service Layer];
-        
+         
         subgraph "Business Logic"
             Service -->|"@Transactional"| Logic[Atomic Transfer Logic];
         end
-        
+         
         Logic -->|Entities| Repository[JPA Repositories];
     end
-    
+     
     Repository -->|SQL| Database[(PostgreSQL Database)];
 
     classDef secure fill:#f9f,stroke:#333,stroke-width:2px;
@@ -40,103 +39,106 @@ graph TD;
     class Database db;
 ```
 
-🛠️ Tech Stack
---------------
+<br>
 
-*   **Java 17** (LTS)
-    
-*   **Spring Boot 3.x**
-    
-*   **Spring Security 6** (JWT Implementation)
-    
-*   **PostgreSQL**
-    
+## 🛠️ Tech Stack
 
-*   **Maven**
-    
+| Component | Technology |
+| :--- | :--- |
+| **Language** | Java 17 (LTS) |
+| **Framework** | Spring Boot 3.x |
+| **Security** | Spring Security 6 (JWT) |
+| **Database** | PostgreSQL |
+| **ORM** | Spring Data JPA (Hibernate) |
+| **Build Tool** | Maven |
 
-⚙️ Getting Started
-------------------
+---
+
+## ⚙️ Getting Started
 
 ### Prerequisites
+* Java 17 or higher
+* PostgreSQL installed locally
+* Maven
 
-*   Java 17 or higher
-    
-*   PostgreSQL installed locally
-    
-*   Maven
-    
+### 1. Database Setup
+Create a local PostgreSQL database named `banking_db`:
 
-### 1\. Database Setup
+```sql
+CREATE DATABASE banking_db;
+```
 
-Create a local PostgreSQL database named banking\_db:
+### 2. Configuration
+Update `src/main/resources/application.properties` with your credentials:
 
-SQL
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/banking_db
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_PASSWORD
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   CREATE DATABASE banking_db;   `
+### 3. Run the Application
+```bash
+mvn spring-boot:run
+```
 
-### 2\. Configuration
+---
 
-Update src/main/resources/application.properties with your credentials:
+## 📡 API Documentation
 
-Properties
+### 1. User Registration (Public)
+**Endpoint:** `POST /api/auth/register`
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   spring.datasource.url=jdbc:postgresql://localhost:5432/banking_db  spring.datasource.username=postgres  spring.datasource.password=YOUR_PASSWORD   `
+```json
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "fullName": "John Doe",
+  "role": "USER"
+}
+```
 
-### 3\. Run the Application
+### 2. Login (Public)
+**Endpoint:** `POST /api/auth/login`
 
-Bash
+**Response:** Returns a JWT Token.
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9..."
+}
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   mvn spring-boot:run   `
+### 3. Transfer Funds (Protected)
+**Endpoint:** `POST /api/banking/transfer`
 
-📡 API Documentation
---------------------
+**Header:** `Authorization: Bearer <YOUR_TOKEN>`
 
-### 1\. User Registration (Public)
+```json
+{
+  "sourceAccountNumber": "1111",
+  "targetAccountNumber": "2222",
+  "amount": 100.00
+}
+```
 
-**POST** /api/auth/register
+---
 
-JSON
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   {    "email": "user@example.com",    "password": "password123",    "fullName": "John Doe",    "role": "USER"  }   `
-
-### 2\. Login (Public)
-
-**POST** /api/auth/login
-
-*   **Response:** Returns a JWT Token.
-    
-
-JSON
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   {    "token": "eyJhbGciOiJIUzI1NiJ9..."  }   `
-
-### 3\. Transfer Funds (Protected)
-
-**POST** /api/banking/transfer
-
-*   **Header:** Authorization: Bearer
-    
-
-JSON
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   {    "sourceAccountNumber": "1111",    "targetAccountNumber": "2222",    "amount": 100.00  }   `
-
-🧪 Database Seeding (For Testing)
----------------------------------
+## 🧪 Database Seeding (For Testing)
 
 After registering your first user (ID 1), you can seed accounts directly via SQL to test transfers:
 
-SQL
+```sql
+INSERT INTO accounts (account_number, current_balance, currency, user_id) 
+VALUES ('1111', 500.00, 'USD', 1);
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   INSERT INTO accounts (account_number, current_balance, currency, user_id)   VALUES ('1111', 500.00, 'USD', 1);  INSERT INTO accounts (account_number, current_balance, currency, user_id)   VALUES ('2222', 0.00, 'USD', 1);   `
+INSERT INTO accounts (account_number, current_balance, currency, user_id) 
+VALUES ('2222', 0.00, 'USD', 1);
+```
 
-🔮 Future Improvements
-----------------------
+---
 
-*   \[ \] Dockerize the application for easy deployment.
-    
-*   \[ \] Add Unit Tests with JUnit 5 and Mockito.
-    
-*   \[ \] Implement Swagger/OpenAPI documentation.
+## 🔮 Future Improvements
 
+- [ ] Dockerize the application for easy deployment.
+- [ ] Add Unit Tests with JUnit 5 and Mockito.
+- [ ] Implement Swagger/OpenAPI documentation.
